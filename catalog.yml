@@ -1,0 +1,243 @@
+- type: listing
+  id: VampireBloodDash
+  name: vampire-catalog-blood-dash-name
+  description: vampire-catalog-blood-dash-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: blood_dash }
+  applyToMob: true
+  cost:
+    VampireBlood: 25
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireBloodDash
+
+- type: listing
+  id: VampireBloodRegeneration
+  name: vampire-catalog-blood-regeneration-name
+  description: vampire-catalog-blood-regeneration-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: blood_regeneration }
+  applyToMob: true
+  cost:
+    VampireBlood: 35
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireBloodRegeneration
+
+- type: listing
+  id: VampireNightVision
+  name: vampire-catalog-night-vision-name
+  description: vampire-catalog-night-vision-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: night_vision }
+  cost:
+    VampireBlood: 15
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productComponents: VampireNightVisionComponents
+
+- type: listing
+  id: VampireBloodSnare
+  name: vampire-catalog-blood-snare-name
+  description: vampire-catalog-blood-snare-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: blood_snare }
+  applyToMob: true
+  cost:
+    VampireBlood: 30
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireBloodSnare
+
+- type: listing
+  id: VampireBloodShield
+  name: vampire-catalog-blood-shield-name
+  description: vampire-catalog-blood-shield-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: blood_shield }
+  applyToMob: true
+  cost:
+    VampireBlood: 40
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireBloodShield
+
+- type: listing
+  id: VampireShadowStep
+  name: vampire-catalog-shadow-step-name
+  description: vampire-catalog-shadow-step-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: shadow_step }
+  applyToMob: true
+  cost:
+    VampireBlood: 45
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireShadowStep
+
+- type: listing
+  id: VampireThrall
+  name: vampire-catalog-thrall-conversion-name
+  description: vampire-catalog-thrall-conversion-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: thrall_conversion }
+  applyToMob: true
+  cost:
+    VampireBlood: 60
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:VampireMinBloodCondition
+    min: 100
+    lock: true
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireThrall
+
+- type: listing
+  id: VampireHeartseeker
+  name: vampire-catalog-heartseeker-name
+  description: vampire-catalog-heartseeker-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: heartseeker }
+  applyToMob: true
+  cost:
+    VampireBlood: 32
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireHeartseeker
+
+- type: listing
+  id: VampireSanguineBurst
+  name: vampire-catalog-sanguine-burst-name
+  description: vampire-catalog-sanguine-burst-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: sanguine_burst }
+  applyToMob: true
+  cost:
+    VampireBlood: 48
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireSanguineBurst
+
+- type: listing
+  id: VampireMetamorphosis
+  name: vampire-catalog-metamorphosis-name
+  description: vampire-catalog-metamorphosis-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: metamorphosis }
+  applyToMob: true
+  cost:
+    VampireBlood: 70
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireMetamorphosis
+
+- type: listing
+  id: VampireCrimsonGrip
+  name: vampire-catalog-crimson-grip-name
+  description: vampire-catalog-crimson-grip-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: crimson_grip }
+  applyToMob: true
+  cost:
+    VampireBlood: 38
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireCrimsonGrip
+
+- type: listing
+  id: VampireKeenSenses
+  name: vampire-catalog-keen-senses-name
+  description: vampire-catalog-keen-senses-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: keen_senses }
+  cost:
+    VampireBlood: 20
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  applyToMob: true
+  productAction: ActionVampireKeenSenses
+
+- type: listing
+  id: VampireMistForm
+  name: vampire-catalog-mist-form-name
+  description: vampire-catalog-mist-form-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: mist_form }
+  cost:
+    VampireBlood: 50
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  applyToMob: true
+  productAction: ActionVampireMistForm
+
+- type: listing
+  id: VampireBloodPact
+  name: vampire-catalog-blood-pact-name
+  description: vampire-catalog-blood-pact-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: blood_pact }
+  cost:
+    VampireBlood: 42
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  applyToMob: true
+  productAction: ActionVampireBloodPact
+
+- type: listing
+  id: VampireLastGasp
+  name: vampire-catalog-last-gasp-name
+  description: vampire-catalog-last-gasp-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: last_gasp }
+  cost:
+    VampireBlood: 55
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:VampireMinBloodCondition
+    min: 90
+    lock: true
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productComponents: VampireLastGaspComponents
+
+- type: listing
+  id: VampireBloodEcho
+  name: vampire-catalog-blood-echo-name
+  description: vampire-catalog-blood-echo-desc
+  icon: { sprite: /Textures/_Eventide/Interface/Actions/vampire.rsi, state: blood_echo }
+  applyToMob: true
+  cost:
+    VampireBlood: 22
+  categories:
+  - VampireStoreAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionVampireBloodEcho

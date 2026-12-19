@@ -1,0 +1,468 @@
+- type: entity
+  parent: ActionIntrinsicStore
+  id: ActionVampireStore
+  components:
+  - type: Action
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: shop
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireBloodDash
+  components:
+  - type: Action
+    useDelay: 20
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: blood_dash
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 50
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -8
+  - type: InstantAction
+    event: !type:VampireBloodDashActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireBloodRegeneration
+  components:
+  - type: Action
+    useDelay: 45
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: blood_regeneration
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 60
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -15
+  - type: InstantAction
+    event: !type:VampireBloodRegenerationActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireBloodShield
+  components:
+  - type: Action
+    useDelay: 45
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: blood_shield
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 70
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -18
+  - type: InstantAction
+    event: !type:VampireBloodShieldActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireSanguineBurst
+  components:
+  - type: Action
+    useDelay: 40
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: sanguine_burst
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 75
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -22
+  - type: InstantAction
+    event: !type:VampireSanguineBurstActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireHeartseeker
+  components:
+  - type: Action
+    useDelay: 30
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: heartseeker
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 55
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -10
+  - type: InstantAction
+    event: !type:VampireHeartseekerActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireBite
+  components:
+  - type: Action
+    useDelay: 10
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: crimson_grip
+  - type: TargetAction
+    range: 1.5
+    checkCanAccess: true
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - HumanoidProfile
+    blacklist:
+      components:
+      - Ipc
+    event: !type:VampireBiteActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireBloodSnare
+  components:
+  - type: Action
+    useDelay: 25
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: blood_snare
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 50
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -12
+  - type: TargetAction
+    range: 6
+    checkCanAccess: true
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:VampireBloodSnareActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireThrall
+  components:
+  - type: Action
+    useDelay: 120
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: thrall_conversion
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 100
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -50
+  - type: TargetAction
+    range: 1.5
+    checkCanAccess: true
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - HumanoidProfile
+    blacklist:
+      components:
+      - Ipc
+    event: !type:VampireThrallActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireShadowStep
+  components:
+  - type: Action
+    useDelay: 15
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/blink.ogg
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: shadow_step
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 80
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -20
+  - type: TargetAction
+    range: 8
+    repeat: false
+    checkCanAccess: false
+    checkCanSee: true
+  - type: WorldTargetAction
+    event: !type:TeleportActionEvent
+
+- type: entity
+  parent: ActionToggleNightVision
+  id: ActionVampireNightVision
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: night_vision
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireMetamorphosis
+  components:
+  - type: Action
+    useDelay: 300
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: metamorphosis
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 90
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -40
+  - type: InstantAction
+    event: !type:VampireMetamorphosisActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireCrimsonGrip
+  components:
+  - type: Action
+    useDelay: 20
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: crimson_grip
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 65
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -16
+  - type: TargetAction
+    range: 8
+    checkCanAccess: false
+    checkCanSee: true
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:VampireCrimsonGripActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireKeenSenses
+  components:
+  - type: Action
+    useDelay: 60
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: keen_senses
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 50
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -5
+  - type: InstantAction
+    event: !type:VampireKeenSensesActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireMistForm
+  components:
+  - type: Action
+    useDelay: 60
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: mist_form
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 80
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -25
+  - type: InstantAction
+    event: !type:VampireMistFormActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireBloodPact
+  components:
+  - type: Action
+    useDelay: 120
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: blood_pact
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 70
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -18
+  - type: InstantAction
+    event: !type:VampireBloodPactActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireBloodEcho
+  components:
+  - type: Action
+    useDelay: 30
+    raiseOnUser: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Eventide/Interface/Actions/vampire.rsi
+    layers:
+    - state: blood_echo
+  - type: ActionRequirements
+    failPopup: vampire-not-enough-blood
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:SatiationCondition
+        satiationType: VampireBlood
+        min: 40
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: VampireBlood
+        factor: -7
+  - type: InstantAction
+    event: !type:VampireBloodEchoActionEvent

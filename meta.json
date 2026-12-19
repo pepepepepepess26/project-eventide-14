@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created for Project Eventide 14 (vampire forms), pixel art drawn procedurally. Layout and body geometry follow the SS14 human body parts.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "servant",
+      "directions": 4
+    },
+    {
+      "name": "vampire",
+      "directions": 4
+    },
+    {
+      "name": "half",
+      "directions": 4
+    },
+    {
+      "name": "full",
+      "directions": 4
+    }
+  ]
+}

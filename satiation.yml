@@ -1,0 +1,18 @@
+- type: satiationType
+  id: VampireBlood
+  name: satiation-type-vampire-blood
+
+# Единый пул крови: тратится способностями, зеркалируется в валюту магазина (см. VampireBloodSystem).
+- type: satiation
+  id: BloodVampire
+  baseChangeRate: -0.02 # кровь убывает сама (100 -> 0 примерно за 83 минуты). 0 = не убывает
+  maximumValue: 100
+  thresholds:
+    Full: 100
+    Empty: 0
+  startingValueMinimum: Full
+  startingValueMaximum: Full
+  alertCategory: VampireBlood
+  alerts:
+    Full: VampireBlood
+    Empty: VampireBlood

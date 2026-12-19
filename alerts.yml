@@ -1,0 +1,59 @@
+- type: alertCategory
+  id: VampireBlood
+
+- type: alert
+  id: VampireBlood
+  category: VampireBlood
+  icons:
+  - sprite: /Textures/_Eventide/Interface/Alerts/vampire_blood_counter.rsi
+    state: blood
+  alertViewEntity: AlertVampireBloodSpriteView
+  name: alerts-vampire-blood-name
+  description: alerts-vampire-blood-desc
+
+- type: entity
+  id: AlertVampireBloodSpriteView
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: GenericCounterAlert
+    centerGlyph: false
+    hideLeadingZeroes: false
+  - type: SatiationCounterAlert
+    satiationType: VampireBlood
+  - type: Sprite
+    sprite: /Textures/_Eventide/Interface/Alerts/vampire_blood_counter.rsi
+    layers:
+    - map: [ "enum.AlertVisualLayers.Base" ]
+    - map: [ "1" ]
+      offset: 0.4375, 0.25
+    - map: [ "10" ]
+      offset: 0.3125, 0.25
+    - map: [ "100" ]
+      offset: 0.1875, 0.25
+
+# Стадии заражения I-V (severity 1..5 = пять иконок).
+- type: alert
+  id: VampireInfection
+  icons:
+  - sprite: /Textures/_Eventide/Interface/Alerts/vampire_infection.rsi
+    state: stage1
+  - sprite: /Textures/_Eventide/Interface/Alerts/vampire_infection.rsi
+    state: stage2
+  - sprite: /Textures/_Eventide/Interface/Alerts/vampire_infection.rsi
+    state: stage3
+  - sprite: /Textures/_Eventide/Interface/Alerts/vampire_infection.rsi
+    state: stage4
+  - sprite: /Textures/_Eventide/Interface/Alerts/vampire_infection.rsi
+    state: stage5
+  name: alerts-vampire-infection-name
+  description: alerts-vampire-infection-desc
+  minSeverity: 1
+  maxSeverity: 5
+
+- type: alert
+  id: VampireInfectionImmunity
+  icons:
+  - sprite: /Textures/_Eventide/Interface/Alerts/vampire_infection.rsi
+    state: immunity
+  name: alerts-vampire-immunity-name
+  description: alerts-vampire-immunity-desc

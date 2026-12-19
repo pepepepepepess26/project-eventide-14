@@ -1,0 +1,103 @@
+- type: currency
+  id: VampireBlood
+  displayName: store-currency-display-vampire-blood
+  canWithdraw: false
+
+- type: storeCategory
+  id: VampireStoreAbilities
+  name: store-category-vampire-abilities
+
+- type: entity
+  id: StorePresetVampire
+  abstract: true
+  components:
+  - type: Store
+    name: store-preset-name-vampire
+    categories:
+    - VampireStoreAbilities
+    currencyWhitelist:
+    - VampireBlood
+    inputValidation: false
+
+# Набор компонентов, который получает персонаж при превращении (AddComponents в VampireInfectionSystem).
+- type: entity
+  parent: StorePresetVampire
+  id: VampireTransformComponents
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Vampire
+  - type: ActionGrant
+    removeOnShutdown: false
+    actions:
+    - ActionVampireStore
+    - ActionVampireBite
+  - type: SatiationGrant
+    removeOnShutdown: false
+    satiation:
+      VampireBlood:
+        prototype: BloodVampire
+
+- type: entity # заготовка для покупки в магазине (productComponents)
+  id: VampireNightVisionComponents
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NightVision
+    enabled: false
+    action: ActionVampireNightVision
+    lightingColor: "#AF0909AA"
+    noiseAmount: 1
+    noiseMultiplier: 2
+    overlayColor: "#AB0808AA"
+    prioritized: false
+
+# Метаморфоза: фаза 1 (30 секунд). Когти даёт BonusMeleeDamage (бьёт только голыми руками).
+- type: entity
+  id: VampireFullFormComponents
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VampireFullForm
+  - type: BonusMeleeDamage
+    bonusDamage:
+      types:
+        Slash: 10
+
+# Метаморфоза: фаза 2 (постоянная, «между формами»).
+- type: entity
+  id: VampireHalfFormComponents
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VampireHalfForm
+  - type: BonusMeleeDamage
+    bonusDamage:
+      types:
+        Slash: 4
+
+# Обострённые чувства: на 30 секунд вы видите здоровье всех живых существ.
+- type: entity
+  id: VampireKeenSensesComponents
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VampireKeenSenses
+  - type: ShowHealthBars
+  - type: ShowHealthIcons
+
+# Последний вдох (пассивная): заготовка для productComponents.
+- type: entity
+  id: VampireLastGaspComponents
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VampireLastGasp
+
+# Кровавое эхо: красный силуэт, который висит несколько секунд и отвлекает внимание.
+- type: entity
+  id: VampireEchoDecoy
+  name: blood echo
+  description: A shimmering red afterimage.
+  components:
+  - type: Sprite
+    sprite: _Eventide/Effects/vampire_echo.rsi
+    state: echo
+    drawdepth: Mobs
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 10
