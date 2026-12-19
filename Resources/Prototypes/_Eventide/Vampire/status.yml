@@ -1,0 +1,29 @@
+- type: entity
+  parent: StatusEffectSpeed
+  id: StatusEffectVampireDash
+  name: blood rush
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectVampireInfection
+  name: vampire infection
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectVampireSnare
+  name: blood snare
+
+- type: entity
+  parent: StatusEffectSpeed
+  id: StatusEffectVampireFullForm
+  name: metamorphosis
+
+- type: entity
+  parent: StatusEffectSpeed
+  id: StatusEffectVampireHalfForm
+  name: half form
+
+- type: entity
+  parent: StatusEffectSpeed
+  id: StatusEffectVampireMist
+  name: mist form
